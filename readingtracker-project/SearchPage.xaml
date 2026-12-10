@@ -1,13 +1,57 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:readingtracker_project.Models"
+             xmlns:viewmodels="clr-namespace:readingtracker_project.ViewModels"
              x:Class="readingtracker_project.SearchPage"
+             x:DataType="viewmodels:SearchViewModel"
              Title="Search Books">
 
-    <VerticalStackLayout Padding="20" Spacing="10">
-        <Label Text="Search for a book"
-               FontSize="Large"
-               FontAttributes="Bold" />
-    </VerticalStackLayout>
+    <Grid Padding="20"
+          RowDefinitions="Auto,Auto,*"
+          RowSpacing="10">
+
+        <Grid Grid.Row="0"
+              ColumnDefinitions="*,Auto"
+              ColumnSpacing="10">
+            <Entry Grid.Column="0"
+                   Placeholder="Book title, e.g. the hobbit"
+                   Text="{Binding SearchText}"
+                   Completed="SearchEntry_Completed" />
+            <Button Grid.Column="1"
+                    Text="Search"
+                    Command="{Binding SearchCommand}" />
+        </Grid>
+
+        <VerticalStackLayout Grid.Row="1"
+                             Spacing="4">
+            <ActivityIndicator IsRunning="{Binding IsBusy}"
+                               IsVisible="{Binding IsBusy}" />
+            <Label Text="{Binding ErrorMessage}"
+                   TextColor="Red"
+                   HorizontalOptions="Center" />
+            <Label Text="{Binding StatusMessage}"
+                   FontSize="Small"
+                   HorizontalOptions="Center" />
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="2"
+                        ItemsSource="{Binding Results}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:BookSearchResult">
+                    <VerticalStackLayout Padding="10">
+                        <Label Text="{Binding Title}"
+                               FontSize="Medium"
+                               FontAttributes="Bold" />
+                        <Label Text="{Binding AuthorText}"
+                               FontSize="Small" />
+                        <Label Text="{Binding YearText}"
+                               FontSize="Small" />
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
 
 </ContentPage>

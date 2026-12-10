@@ -39,15 +39,26 @@
                         ItemsSource="{Binding Results}">
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="models:BookSearchResult">
-                    <VerticalStackLayout Padding="10">
-                        <Label Text="{Binding Title}"
-                               FontSize="Medium"
-                               FontAttributes="Bold" />
-                        <Label Text="{Binding AuthorText}"
-                               FontSize="Small" />
-                        <Label Text="{Binding YearText}"
-                               FontSize="Small" />
-                    </VerticalStackLayout>
+                    <Grid Padding="10"
+                          ColumnDefinitions="70,*"
+                          ColumnSpacing="15">
+                        <Image Grid.Column="0"
+                               Source="{Binding CoverUrl}"
+                               HeightRequest="100"
+                               WidthRequest="70"
+                               Aspect="AspectFit" />
+                        <VerticalStackLayout Grid.Column="1"
+                                             VerticalOptions="Center"
+                                             Spacing="2">
+                            <Label Text="{Binding Title}"
+                                   FontSize="Medium"
+                                   FontAttributes="Bold" />
+                            <Label Text="{Binding AuthorText}"
+                                   FontSize="Small" />
+                            <Label Text="{Binding YearText}"
+                                   FontSize="Small" />
+                        </VerticalStackLayout>
+                    </Grid>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>

@@ -50,5 +50,19 @@ namespace readingtracker_project.Models
                 return $"First published {FirstPublishYear}";
             }
         }
+
+        // here I make the link to the cover picture
+        // if the book has no cover I just show my own picture instead
+        [JsonIgnore]
+        public string CoverUrl
+        {
+            get
+            {
+                if (CoverId == null)
+                    return "no_cover.png";
+
+                return $"https://covers.openlibrary.org/b/id/{CoverId}-M.jpg";
+            }
+        }
     }
 }

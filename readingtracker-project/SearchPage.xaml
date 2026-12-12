@@ -31,7 +31,7 @@
                    TextColor="Red"
                    HorizontalOptions="Center" />
             <Label Text="{Binding StatusMessage}"
-                   FontSize="Small"
+                   FontSize="14"
                    HorizontalOptions="Center" />
         </VerticalStackLayout>
 
@@ -51,12 +51,12 @@
                                              VerticalOptions="Center"
                                              Spacing="2">
                             <Label Text="{Binding Title}"
-                                   FontSize="Medium"
+                                   FontSize="18"
                                    FontAttributes="Bold" />
                             <Label Text="{Binding AuthorText}"
-                                   FontSize="Small" />
+                                   FontSize="14" />
                             <Label Text="{Binding YearText}"
-                                   FontSize="Small" />
+                                   FontSize="14" />
                         </VerticalStackLayout>
                     </Grid>
                 </DataTemplate>

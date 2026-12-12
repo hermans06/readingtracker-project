@@ -13,7 +13,7 @@ namespace readingtracker_project
         }
 
         // I added this so pressing enter also searches, not only the button
-        private async void SearchEntry_Completed(object sender, EventArgs e) {
+        private async void SearchEntry_Completed(object? sender, EventArgs e) {
             await _viewmodel.SearchBooks();
         }
     }

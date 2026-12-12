@@ -7,7 +7,7 @@
     <!-- just a placeholder for now, books will go here later -->
     <VerticalStackLayout Padding="20" Spacing="10" VerticalOptions="Center">
         <Label Text="Your library is empty"
-               FontSize="Large"
+               FontSize="22"
                FontAttributes="Bold"
                HorizontalOptions="Center" />
         <Label Text="Go to the Search tab to find books"

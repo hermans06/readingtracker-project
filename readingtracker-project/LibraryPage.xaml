@@ -1,17 +1,75 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:readingtracker_project.Models"
+             xmlns:viewmodels="clr-namespace:readingtracker_project.ViewModels"
              x:Class="readingtracker_project.LibraryPage"
+             x:DataType="viewmodels:LibraryViewModel"
              Title="My Library">
 
-    <!-- just a placeholder for now, books will go here later -->
-    <VerticalStackLayout Padding="20" Spacing="10" VerticalOptions="Center">
-        <Label Text="Your library is empty"
+    <Grid Padding="20"
+          RowDefinitions="Auto,Auto,*"
+          RowSpacing="10">
+
+        <Label Grid.Row="0"
+               Text="{Binding CountText}"
                FontSize="22"
                FontAttributes="Bold"
                HorizontalOptions="Center" />
-        <Label Text="Go to the Search tab to find books"
+
+        <Label Grid.Row="1"
+               Text="{Binding ErrorMessage}"
+               TextColor="Red"
                HorizontalOptions="Center" />
-    </VerticalStackLayout>
+
+        <!-- I show this text when there are no books yet -->
+        <VerticalStackLayout Grid.Row="2"
+                             IsVisible="{Binding IsEmpty}"
+                             VerticalOptions="Center"
+                             Spacing="10">
+            <Label Text="Your library is empty"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+            <Label Text="Go to the Search tab to find books and add them here"
+                   HorizontalTextAlignment="Center" />
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="2"
+                        x:Name="BooksList"
+                        ItemsSource="{Binding Books}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:LibraryBook">
+                    <Border Margin="0,5"
+                            Padding="10"
+                            Stroke="LightGray"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 10">
+                        <Grid ColumnDefinitions="70,*"
+                              ColumnSpacing="15">
+                            <Image Grid.Column="0"
+                                   Source="{Binding CoverUrl}"
+                                   HeightRequest="100"
+                                   WidthRequest="70"
+                                   Aspect="AspectFit" />
+                            <VerticalStackLayout Grid.Column="1"
+                                                 VerticalOptions="Center"
+                                                 Spacing="2">
+                                <Label Text="{Binding Title}"
+                                       FontSize="18"
+                                       FontAttributes="Bold" />
+                                <Label Text="{Binding Author}"
+                                       FontSize="14" />
+                                <Label Text="{Binding Status}"
+                                       FontSize="14"
+                                       FontAttributes="Italic" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
 
 </ContentPage>

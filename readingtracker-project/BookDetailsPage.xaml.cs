@@ -42,9 +42,53 @@ public partial class BookDetailsPage : ContentPage
         BindingContext = SearchResult;
         Title = SearchResult.Title;
 
+        // I load the library first so I know if this book is already in it
+        await App.Library.LoadBooks();
+        UpdateAddButton();
+
         // I only download the cover the first time the page shows
         if (!_hasCover)
             await LoadCover();
+    }
+
+    // if the book is already in the library I turn the button off
+    private void UpdateAddButton() {
+        if (SearchResult != null && App.Library.HasBook(SearchResult.Key)) {
+            AddButton.Text = "Already in My Library";
+            AddButton.IsEnabled = false;
+        }
+        else {
+            AddButton.Text = "Add to My Library";
+            AddButton.IsEnabled = true;
+        }
+    }
+
+    // here I add the book to my library, every new book starts as Want to Read
+    private async void AddButton_Clicked(object? sender, EventArgs e) {
+        if (SearchResult == null)
+            return;
+
+        await App.Library.LoadBooks();
+
+        if (App.Library.HasBook(SearchResult.Key)) {
+            await DisplayAlertAsync("Already added", "This book is already in your library.", "OK");
+            return;
+        }
+
+        var book = new LibraryBook
+        {
+            Key = SearchResult.Key,
+            Title = SearchResult.Title,
+            Author = SearchResult.AuthorText,
+            FirstPublishYear = SearchResult.FirstPublishYear,
+            CoverId = SearchResult.CoverId,
+            Status = LibraryBook.WantToRead,
+            DateAdded = DateTime.Now
+        };
+
+        await App.Library.AddBook(book);
+        UpdateAddButton();
+        await DisplayAlertAsync("Added", $"{book.Title} was added to your library.", "OK");
     }
 
     // here I download the cover myself with the HttpClient from App (like in lab 8)

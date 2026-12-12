@@ -1,0 +1,59 @@
+using System.Text.Json.Serialization;
+
+namespace readingtracker_project.Models
+{
+    // this is a book that the user saved in their own library
+    // it gets saved to a json file so I kept it simple with normal properties
+    public class LibraryBook
+    {
+        // the 3 reading statuses from the project brief
+        public const string WantToRead = "Want to Read";
+        public const string CurrentlyReading = "Currently Reading";
+        public const string Completed = "Completed";
+
+        // I use this list for the Picker so the order is the same everywhere
+        public static readonly string[] StatusOptions = { WantToRead, CurrentlyReading, Completed };
+
+        // the key from open library, I use it to check if the book is already in the library
+        public string Key { get; set; } = "";
+        public string Title { get; set; } = "";
+        public string Author { get; set; } = "";
+        public int? FirstPublishYear { get; set; }
+        public int? CoverId { get; set; }
+
+        public string Status { get; set; } = WantToRead;
+        public int CurrentPage { get; set; }
+        public int TotalPages { get; set; }
+        public int Rating { get; set; }
+        public string Review { get; set; } = "";
+
+        public DateTime DateAdded { get; set; }
+        // this stays empty until the book is finished
+        public DateTime? DateFinished { get; set; }
+
+        // same as in the search results, my own picture if there is no cover
+        [JsonIgnore]
+        public string CoverUrl
+        {
+            get
+            {
+                if (CoverId == null)
+                    return "no_cover.png";
+
+                return $"https://covers.openlibrary.org/b/id/{CoverId}-M.jpg";
+            }
+        }
+
+        [JsonIgnore]
+        public string YearText
+        {
+            get
+            {
+                if (FirstPublishYear == null)
+                    return "Year unknown";
+
+                return $"First published {FirstPublishYear}";
+            }
+        }
+    }
+}

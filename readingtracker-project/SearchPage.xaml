@@ -36,7 +36,10 @@
         </VerticalStackLayout>
 
         <CollectionView Grid.Row="2"
-                        ItemsSource="{Binding Results}">
+                        x:Name="ResultsList"
+                        ItemsSource="{Binding Results}"
+                        SelectionMode="Single"
+                        SelectionChanged="ResultsList_SelectionChanged">
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="models:BookSearchResult">
                     <Grid Padding="10"

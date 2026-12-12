@@ -64,5 +64,21 @@ namespace readingtracker_project.Models
                 return $"https://covers.openlibrary.org/b/id/{CoverId}-M.jpg";
             }
         }
+
+        // -L is the big picture, I use it on the details page
+        [JsonIgnore]
+        public string LargeCoverUrl => $"https://covers.openlibrary.org/b/id/{CoverId}-L.jpg";
+
+        [JsonIgnore]
+        public string EditionText
+        {
+            get
+            {
+                if (EditionCount == null)
+                    return "";
+
+                return $"{EditionCount} editions";
+            }
+        }
     }
 }

@@ -35,6 +35,15 @@ public partial class LibraryBookPage : ContentPage
         CurrentPageEntry.Text = Book.CurrentPage > 0 ? Book.CurrentPage.ToString() : "";
         TotalPagesEntry.Text = Book.TotalPages > 0 ? Book.TotalPages.ToString() : "";
         UpdateProgressPreview();
+
+        RatingStepper.Value = Book.Rating;
+        RatingLabel.Text = LibraryBook.GetRatingText(Book.Rating);
+        ReviewEditor.Text = Book.Review;
+    }
+
+    // I show the stars while you change the rating
+    private void RatingStepper_ValueChanged(object? sender, ValueChangedEventArgs e) {
+        RatingLabel.Text = LibraryBook.GetRatingText((int)e.NewValue);
     }
 
     // I update the progress bar while you type the pages so you can see it straight away
@@ -87,6 +96,8 @@ public partial class LibraryBookPage : ContentPage
         updatedBook.TotalPages = totalPages;
         if (StatusPicker.SelectedIndex >= 0)
             updatedBook.Status = LibraryBook.StatusOptions[StatusPicker.SelectedIndex];
+        updatedBook.Rating = (int)RatingStepper.Value;
+        updatedBook.Review = (ReviewEditor.Text ?? "").Trim();
 
         // if you started reading I change Want to Read to Currently Reading
         if (updatedBook.Status == LibraryBook.WantToRead && currentPage > 0)

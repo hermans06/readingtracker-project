@@ -56,6 +56,26 @@
             <Label x:Name="ProgressLabel"
                    FontSize="14" />
 
+            <Label Text="My rating"
+                   FontAttributes="Bold"
+                   Margin="0,10,0,0" />
+            <HorizontalStackLayout Spacing="15">
+                <Stepper x:Name="RatingStepper"
+                         Minimum="0"
+                         Maximum="5"
+                         Increment="1"
+                         ValueChanged="RatingStepper_ValueChanged" />
+                <Label x:Name="RatingLabel"
+                       FontSize="22"
+                       VerticalOptions="Center" />
+            </HorizontalStackLayout>
+
+            <Label Text="My review"
+                   FontAttributes="Bold" />
+            <Editor x:Name="ReviewEditor"
+                    Placeholder="What did you think about this book?"
+                    HeightRequest="150" />
+
             <HorizontalStackLayout Spacing="10"
                                    Margin="0,10,0,0">
                 <Button Text="Save"

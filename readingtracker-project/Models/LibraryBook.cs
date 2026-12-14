@@ -90,6 +90,24 @@ namespace readingtracker_project.Models
             }
         }
 
+        [JsonIgnore]
+        public string RatingText => GetRatingText(Rating);
+
+        // here I make the stars for the rating, for example 3 is ★★★☆☆
+        public static string GetRatingText(int rating) {
+            if (rating <= 0)
+                return "Not rated yet";
+
+            string stars = "";
+            for (int i = 1; i <= 5; i++) {
+                if (i <= rating)
+                    stars += "★";
+                else
+                    stars += "☆";
+            }
+            return stars;
+        }
+
         // I make a copy of the book so the changes only count when you press Save (like the settings copy in week 9)
         public LibraryBook Clone() {
             return new LibraryBook

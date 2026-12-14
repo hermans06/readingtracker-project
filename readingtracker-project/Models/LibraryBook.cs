@@ -55,5 +55,58 @@ namespace readingtracker_project.Models
                 return $"First published {FirstPublishYear}";
             }
         }
+
+        // how much of the book is read, from 0 to 1 because the ProgressBar wants it like that
+        [JsonIgnore]
+        public double ProgressValue
+        {
+            get
+            {
+                if (TotalPages <= 0) {
+                    if (Status == Completed)
+                        return 1;
+
+                    return 0;
+                }
+
+                return Math.Min(1.0, (double)CurrentPage / TotalPages);
+            }
+        }
+
+        [JsonIgnore]
+        public string ProgressText
+        {
+            get
+            {
+                if (TotalPages <= 0) {
+                    if (Status == Completed)
+                        return "Finished";
+
+                    return "No page count yet";
+                }
+
+                int percent = (int)(ProgressValue * 100);
+                return $"Page {CurrentPage} of {TotalPages} ({percent}%)";
+            }
+        }
+
+        // I make a copy of the book so the changes only count when you press Save (like the settings copy in week 9)
+        public LibraryBook Clone() {
+            return new LibraryBook
+            {
+                Key = Key,
+                Title = Title,
+                Author = Author,
+                FirstPublishYear = FirstPublishYear,
+                CoverId = CoverId,
+                Status = Status,
+                CurrentPage = CurrentPage,
+                TotalPages = TotalPages,
+                Rating = Rating,
+                Review = Review,
+                DateAdded = DateAdded,
+                DateFinished = DateFinished
+            };
+        }
     }
 }

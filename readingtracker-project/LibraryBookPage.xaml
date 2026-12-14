@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="readingtracker_project.LibraryBookPage"
+             Title="My Book">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20"
+                             Spacing="10">
+
+            <Grid ColumnDefinitions="90,*"
+                  ColumnSpacing="15">
+                <Image x:Name="CoverImage"
+                       Grid.Column="0"
+                       HeightRequest="130"
+                       WidthRequest="90"
+                       Aspect="AspectFit" />
+                <VerticalStackLayout Grid.Column="1"
+                                     VerticalOptions="Center"
+                                     Spacing="4">
+                    <Label x:Name="TitleLabel"
+                           FontSize="22"
+                           FontAttributes="Bold" />
+                    <Label x:Name="AuthorLabel"
+                           FontSize="16" />
+                    <Label x:Name="YearLabel"
+                           FontSize="14" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <Label Text="Status"
+                   FontAttributes="Bold"
+                   Margin="0,10,0,0" />
+            <Picker x:Name="StatusPicker"
+                    Title="Reading status" />
+
+            <Label Text="Pages"
+                   FontAttributes="Bold" />
+            <Grid ColumnDefinitions="*,Auto,*"
+                  ColumnSpacing="10">
+                <Entry x:Name="CurrentPageEntry"
+                       Grid.Column="0"
+                       Placeholder="Current page"
+                       Keyboard="Numeric"
+                       TextChanged="Pages_TextChanged" />
+                <Label Grid.Column="1"
+                       Text="of"
+                       VerticalOptions="Center" />
+                <Entry x:Name="TotalPagesEntry"
+                       Grid.Column="2"
+                       Placeholder="Total pages"
+                       Keyboard="Numeric"
+                       TextChanged="Pages_TextChanged" />
+            </Grid>
+            <ProgressBar x:Name="ProgressPreview" />
+            <Label x:Name="ProgressLabel"
+                   FontSize="14" />
+
+            <HorizontalStackLayout Spacing="10"
+                                   Margin="0,10,0,0">
+                <Button Text="Save"
+                        Clicked="Save_Clicked" />
+                <Button Text="Cancel"
+                        Clicked="Cancel_Clicked" />
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

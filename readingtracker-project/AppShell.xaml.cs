@@ -8,6 +8,7 @@
 
             // pages that are not tabs need a route so I can go to them
             Routing.RegisterRoute(nameof(BookDetailsPage), typeof(BookDetailsPage));
+            Routing.RegisterRoute(nameof(LibraryBookPage), typeof(LibraryBookPage));
         }
     }
 }

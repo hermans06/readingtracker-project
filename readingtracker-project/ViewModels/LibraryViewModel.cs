@@ -144,6 +144,16 @@ namespace readingtracker_project.ViewModels
             await SaveBooks();
         }
 
+        // the book page gives me a changed copy and I put it where the old book was (like ReplaceAlbum in lab 8)
+        public async Task ReplaceBook(LibraryBook oldBook, LibraryBook newBook) {
+            int index = _allBooks.IndexOf(oldBook);
+            if (index >= 0) {
+                _allBooks[index] = newBook;
+                ShowBooks();
+                await SaveBooks();
+            }
+        }
+
         // I make a new list here so the page shows the changes
         private void ShowBooks() {
             Books = new ObservableCollection<LibraryBook>(_allBooks);

@@ -1,3 +1,5 @@
+using readingtracker_project.Models;
+
 namespace readingtracker_project
 {
     public partial class LibraryPage : ContentPage
@@ -14,6 +16,20 @@ namespace readingtracker_project
         protected override async void OnAppearing() {
             base.OnAppearing();
             await App.Library.LoadBooks();
+        }
+
+        // when you tap a book I open the page where you can update it
+        private async void BooksList_SelectionChanged(object? sender, SelectionChangedEventArgs e) {
+            if (e.CurrentSelection.FirstOrDefault() is LibraryBook selectedBook) {
+                var parameters = new Dictionary<string, object>
+                {
+                    { "book", selectedBook }
+                };
+                await Shell.Current.GoToAsync(nameof(LibraryBookPage), parameters);
+
+                // I clear the selection so the same book can be tapped again later
+                BooksList.SelectedItem = null;
+            }
         }
     }
 }

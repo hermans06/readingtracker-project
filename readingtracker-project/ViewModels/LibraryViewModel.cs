@@ -154,6 +154,12 @@ namespace readingtracker_project.ViewModels
             }
         }
 
+        public async Task RemoveBook(LibraryBook book) {
+            _allBooks.Remove(book);
+            ShowBooks();
+            await SaveBooks();
+        }
+
         // I make a new list here so the page shows the changes
         private void ShowBooks() {
             Books = new ObservableCollection<LibraryBook>(_allBooks);

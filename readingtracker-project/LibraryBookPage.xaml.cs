@@ -125,4 +125,16 @@ public partial class LibraryBookPage : ContentPage
     private async void Cancel_Clicked(object? sender, EventArgs e) {
         await Shell.Current.GoToAsync("..");
     }
+
+    // I ask first so you dont remove a book by accident
+    private async void Remove_Clicked(object? sender, EventArgs e) {
+        if (Book == null)
+            return;
+
+        bool answer = await DisplayAlertAsync("Remove book", $"Do you want to remove {Book.Title} from your library?", "Yes", "No");
+        if (answer) {
+            await App.Library.RemoveBook(Book);
+            await Shell.Current.GoToAsync("..");
+        }
+    }
 }

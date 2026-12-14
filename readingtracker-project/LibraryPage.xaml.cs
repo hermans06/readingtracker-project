@@ -1,4 +1,5 @@
 using readingtracker_project.Models;
+using readingtracker_project.ViewModels;
 
 namespace readingtracker_project
 {
@@ -7,6 +8,9 @@ namespace readingtracker_project
         public LibraryPage()
         {
             InitializeComponent();
+
+            // I put the options in the Picker before the binding so it starts on "All books"
+            FilterPicker.ItemsSource = LibraryViewModel.FilterOptions;
 
             // the library is in App, so the details page can add books to the same list
             BindingContext = App.Library;

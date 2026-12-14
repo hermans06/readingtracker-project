@@ -14,12 +14,24 @@ namespace readingtracker_project.ViewModels
         // I save the json with spaces so I can open the file and read it when I test (like in week 6)
         private static readonly JsonSerializerOptions _jsonOptions = new JsonSerializerOptions { WriteIndented = true };
 
-        // all the books are kept here, the page shows them from Books
+        // the first one shows every book, the others are the statuses
+        public static readonly string[] FilterOptions = { "All books", LibraryBook.WantToRead, LibraryBook.CurrentlyReading, LibraryBook.Completed };
+
+        // all the books are kept here, the page only shows the ones that match the search in Books
         private List<LibraryBook> _allBooks = new();
         private ObservableCollection<LibraryBook> _books = new();
         private string _errorMessage = "";
+        private string _searchText = "";
+        private int _filterIndex = 0;
+        private string _sortBy = "Newest";
 
         public bool IsLoaded { get; private set; } = false;
+
+        public Command<string> SortCommand { get; }
+
+        public LibraryViewModel() {
+            SortCommand = new Command<string>(SortBooks);
+        }
 
         public ObservableCollection<LibraryBook> Books
         {
@@ -45,8 +57,41 @@ namespace readingtracker_project.ViewModels
             }
         }
 
+        // the list changes while you type in the search box
+        public string SearchText
+        {
+            get => _searchText;
+            set
+            {
+                if (_searchText != value) {
+                    _searchText = value;
+                    OnPropertyChanged();
+                    ShowBooks();
+                }
+            }
+        }
+
+        // this is connected to the Picker with the statuses
+        public int FilterIndex
+        {
+            get => _filterIndex;
+            set
+            {
+                if (_filterIndex != value) {
+                    _filterIndex = value;
+                    OnPropertyChanged();
+                    ShowBooks();
+                }
+            }
+        }
+
         // I use this to show a message when there are no books yet
         public bool IsEmpty => _allBooks.Count == 0;
+
+        // there are books but none of them match the search or the filter
+        public bool NothingFound => _allBooks.Count > 0 && Books.Count == 0;
+
+        public string SortText => $"Sorted by: {_sortBy}";
 
         public string CountText
         {
@@ -160,11 +205,75 @@ namespace readingtracker_project.ViewModels
             await SaveBooks();
         }
 
-        // I make a new list here so the page shows the changes
+        public void SortBooks(string sortBy) {
+            _sortBy = sortBy;
+            ShowBooks();
+        }
+
+        // here I pick the books that match the search and the filter, sort them
+        // and make a new list so the page shows the changes
         private void ShowBooks() {
-            Books = new ObservableCollection<LibraryBook>(_allBooks);
+            List<LibraryBook> list = new List<LibraryBook>();
+            foreach (LibraryBook book in _allBooks) {
+                if (ShouldShow(book))
+                    list.Add(book);
+            }
+
+            // I sort with my own compare methods like in lab 6
+            switch (_sortBy) {
+                case "Title":
+                    list.Sort(CompareByTitle);
+                    break;
+
+                case "Author":
+                    list.Sort(CompareByAuthor);
+                    break;
+
+                case "Rating":
+                    list.Sort(CompareByRating);
+                    break;
+
+                default:
+                    list.Sort(CompareByNewest);
+                    break;
+            }
+
+            Books = new ObservableCollection<LibraryBook>(list);
             OnPropertyChanged(nameof(IsEmpty));
+            OnPropertyChanged(nameof(NothingFound));
             OnPropertyChanged(nameof(CountText));
+            OnPropertyChanged(nameof(SortText));
+        }
+
+        // checks if a book fits the status filter and the search text
+        private bool ShouldShow(LibraryBook book) {
+            if (_filterIndex > 0 && _filterIndex < FilterOptions.Length && book.Status != FilterOptions[_filterIndex])
+                return false;
+
+            string search = _searchText.Trim().ToLower();
+            if (search == "")
+                return true;
+
+            // you can search by the title or by the author
+            return book.Title.ToLower().Contains(search) || book.Author.ToLower().Contains(search);
+        }
+
+        private int CompareByTitle(LibraryBook first, LibraryBook second) {
+            return string.Compare(first.Title, second.Title, StringComparison.OrdinalIgnoreCase);
+        }
+
+        private int CompareByAuthor(LibraryBook first, LibraryBook second) {
+            return string.Compare(first.Author, second.Author, StringComparison.OrdinalIgnoreCase);
+        }
+
+        // the best rated books go first
+        private int CompareByRating(LibraryBook first, LibraryBook second) {
+            return second.Rating.CompareTo(first.Rating);
+        }
+
+        // the books I added last go first
+        private int CompareByNewest(LibraryBook first, LibraryBook second) {
+            return second.DateAdded.CompareTo(first.DateAdded);
         }
 
         public event PropertyChangedEventHandler? PropertyChanged;

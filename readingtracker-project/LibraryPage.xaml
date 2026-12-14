@@ -8,22 +8,72 @@
              Title="My Library">
 
     <Grid Padding="20"
-          RowDefinitions="Auto,Auto,*"
+          RowDefinitions="Auto,Auto,Auto,Auto,Auto,*"
           RowSpacing="10">
 
-        <Label Grid.Row="0"
-               Text="{Binding CountText}"
-               FontSize="22"
-               FontAttributes="Bold"
-               HorizontalOptions="Center" />
+        <VerticalStackLayout Grid.Row="0">
+            <Label Text="{Binding CountText}"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+            <Label Text="{Binding SortText}"
+                   FontSize="12"
+                   HorizontalOptions="Center" />
+        </VerticalStackLayout>
 
-        <Label Grid.Row="1"
+        <Entry Grid.Row="1"
+               Placeholder="Search by title or author"
+               Text="{Binding SearchText}" />
+
+        <Grid Grid.Row="2"
+              ColumnDefinitions="Auto,*"
+              ColumnSpacing="10">
+            <Label Grid.Column="0"
+                   Text="Show:"
+                   VerticalOptions="Center" />
+            <Picker Grid.Column="1"
+                    x:Name="FilterPicker"
+                    Title="Show"
+                    SelectedIndex="{Binding FilterIndex}" />
+        </Grid>
+
+        <!-- I used a Grid so the 4 buttons fit on a small phone screen too -->
+        <Grid Grid.Row="3"
+              ColumnDefinitions="*,*,*,*"
+              ColumnSpacing="5">
+            <Button Grid.Column="0"
+                    Text="Newest"
+                    FontSize="12"
+                    Padding="2"
+                    Command="{Binding SortCommand}"
+                    CommandParameter="Newest" />
+            <Button Grid.Column="1"
+                    Text="Title"
+                    FontSize="12"
+                    Padding="2"
+                    Command="{Binding SortCommand}"
+                    CommandParameter="Title" />
+            <Button Grid.Column="2"
+                    Text="Author"
+                    FontSize="12"
+                    Padding="2"
+                    Command="{Binding SortCommand}"
+                    CommandParameter="Author" />
+            <Button Grid.Column="3"
+                    Text="Rating"
+                    FontSize="12"
+                    Padding="2"
+                    Command="{Binding SortCommand}"
+                    CommandParameter="Rating" />
+        </Grid>
+
+        <Label Grid.Row="4"
                Text="{Binding ErrorMessage}"
                TextColor="Red"
                HorizontalOptions="Center" />
 
         <!-- I show this text when there are no books yet -->
-        <VerticalStackLayout Grid.Row="2"
+        <VerticalStackLayout Grid.Row="5"
                              IsVisible="{Binding IsEmpty}"
                              VerticalOptions="Center"
                              Spacing="10">
@@ -35,7 +85,14 @@
                    HorizontalTextAlignment="Center" />
         </VerticalStackLayout>
 
-        <CollectionView Grid.Row="2"
+        <!-- and this one when the search doesnt find anything -->
+        <Label Grid.Row="5"
+               Text="No books match your search"
+               IsVisible="{Binding NothingFound}"
+               VerticalOptions="Center"
+               HorizontalOptions="Center" />
+
+        <CollectionView Grid.Row="5"
                         x:Name="BooksList"
                         ItemsSource="{Binding Books}"
                         SelectionMode="Single"

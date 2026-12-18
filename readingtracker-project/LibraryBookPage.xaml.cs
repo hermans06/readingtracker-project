@@ -7,6 +7,8 @@ namespace readingtracker_project;
 public partial class LibraryBookPage : ContentPage
 {
     private bool _loaded = false;
+    // the cover picture you picked on this page, it only gets used when you press Save
+    private string _newCover = "";
 
     public LibraryBook? Book { get; set; }
 
@@ -99,6 +101,14 @@ public partial class LibraryBookPage : ContentPage
         updatedBook.Rating = (int)RatingStepper.Value;
         updatedBook.Review = (ReviewEditor.Text ?? "").Trim();
 
+        // if you picked your own cover I use it now, and the old picture can go
+        string oldCover = "";
+        if (_newCover != "") {
+            oldCover = updatedBook.CustomCover;
+            updatedBook.CustomCover = _newCover;
+            _newCover = "";
+        }
+
         // if you started reading I change Want to Read to Currently Reading
         if (updatedBook.Status == LibraryBook.WantToRead && currentPage > 0)
             updatedBook.Status = LibraryBook.CurrentlyReading;
@@ -119,11 +129,58 @@ public partial class LibraryBookPage : ContentPage
         }
 
         await App.Library.ReplaceBook(Book, updatedBook);
+        LibraryBook.DeleteCoverFile(oldCover);
         await Shell.Current.GoToAsync("..");
     }
 
     private async void Cancel_Clicked(object? sender, EventArgs e) {
+        // you didnt save, so I delete the picture you picked
+        LibraryBook.DeleteCoverFile(_newCover);
+        _newCover = "";
         await Shell.Current.GoToAsync("..");
+    }
+
+    // here you can pick your own picture for the cover with the FilePicker (week 10)
+    private async void ChangeCover_Clicked(object? sender, EventArgs e) {
+        try {
+            PickOptions options = new()
+            {
+                PickerTitle = "Please select a picture for the cover",
+                FileTypes = FilePickerFileType.Images
+            };
+            FileResult? result = await FilePicker.Default.PickAsync(options);
+
+            // you pressed cancel
+            if (result == null)
+                return;
+
+            string name = result.FileName.ToLower();
+            if (!name.EndsWith(".jpg") && !name.EndsWith(".jpeg") && !name.EndsWith(".png")) {
+                await DisplayAlertAsync("Wrong file", "Please pick a .jpg or .png picture.", "OK");
+                return;
+            }
+
+            // I copy the picture into the app folder, so it is still there when the app opens again
+            string fileName = "cover_" + DateTime.Now.Ticks + Path.GetExtension(name);
+            string path = LibraryBook.GetCoverPath(fileName);
+            await CopyPickedFile(result, path);
+
+            // if you already picked a picture on this page I dont need that one any more
+            LibraryBook.DeleteCoverFile(_newCover);
+            _newCover = fileName;
+
+            CoverImage.Source = ImageSource.FromStream(() => File.OpenRead(path));
+        }
+        catch (Exception) {
+            await DisplayAlertAsync("Error", "Could not load the picture.", "OK");
+        }
+    }
+
+    // the files close when this method ends, so the picture is ready to use after it
+    private async Task CopyPickedFile(FileResult result, string path) {
+        using Stream input = await result.OpenReadAsync();
+        using FileStream output = File.Create(path);
+        await input.CopyToAsync(output);
     }
 
     // I ask first so you dont remove a book by accident
@@ -133,6 +190,8 @@ public partial class LibraryBookPage : ContentPage
 
         bool answer = await DisplayAlertAsync("Remove book", $"Do you want to remove {Book.Title} from your library?", "Yes", "No");
         if (answer) {
+            LibraryBook.DeleteCoverFile(_newCover);
+            _newCover = "";
             await App.Library.RemoveBook(Book);
             await Shell.Current.GoToAsync("..");
         }

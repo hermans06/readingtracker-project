@@ -31,16 +31,45 @@ namespace readingtracker_project.Models
         // this stays empty until the book is finished
         public DateTime? DateFinished { get; set; }
 
-        // same as in the search results, my own picture if there is no cover
+        // the file name of my own cover picture in the app folder, empty if I didnt pick one
+        public string CustomCover { get; set; } = "";
+
+        // my own picture goes first, then the open library cover, and my placeholder if there is none
         [JsonIgnore]
         public string CoverUrl
         {
             get
             {
+                if (CustomCover != "") {
+                    string path = GetCoverPath(CustomCover);
+                    if (File.Exists(path))
+                        return path;
+                }
+
                 if (CoverId == null)
                     return "no_cover.png";
 
                 return $"https://covers.openlibrary.org/b/id/{CoverId}-M.jpg";
+            }
+        }
+
+        // the full path of a cover picture in the app folder
+        public static string GetCoverPath(string fileName) {
+            return Path.Combine(FileSystem.Current.AppDataDirectory, fileName);
+        }
+
+        // here I delete a cover picture I dont need any more
+        public static void DeleteCoverFile(string fileName) {
+            if (fileName == "")
+                return;
+
+            try {
+                string path = GetCoverPath(fileName);
+                if (File.Exists(path))
+                    File.Delete(path);
+            }
+            catch (Exception) {
+                // if it doesnt get deleted it is just an extra file, nothing breaks
             }
         }
 
@@ -123,7 +152,8 @@ namespace readingtracker_project.Models
                 Rating = Rating,
                 Review = Review,
                 DateAdded = DateAdded,
-                DateFinished = DateFinished
+                DateFinished = DateFinished,
+                CustomCover = CustomCover
             };
         }
     }

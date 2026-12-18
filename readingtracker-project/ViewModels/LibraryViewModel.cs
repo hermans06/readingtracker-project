@@ -148,6 +148,8 @@ namespace readingtracker_project.ViewModels
                     book.Author = "";
                 if (book.Review == null)
                     book.Review = "";
+                if (book.CustomCover == null)
+                    book.CustomCover = "";
                 if (Array.IndexOf(LibraryBook.StatusOptions, book.Status) < 0)
                     book.Status = LibraryBook.WantToRead;
             }
@@ -201,6 +203,8 @@ namespace readingtracker_project.ViewModels
 
         public async Task RemoveBook(LibraryBook book) {
             _allBooks.Remove(book);
+            // if the book had my own cover picture I delete that file too
+            LibraryBook.DeleteCoverFile(book.CustomCover);
             ShowBooks();
             await SaveBooks();
         }

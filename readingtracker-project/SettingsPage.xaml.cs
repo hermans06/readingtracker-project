@@ -39,6 +39,11 @@ public partial class SettingsPage : ContentPage
 
         App.Settings.CopyFrom(_copy);
         App.Settings.Save();
+
+        // I use the new settings straight away, you dont have to restart the app
+        if (Application.Current != null)
+            App.ApplySettings(Application.Current);
+
         await Shell.Current.GoToAsync("..");
     }
 

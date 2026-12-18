@@ -24,6 +24,21 @@ namespace readingtracker_project
 
             // I load the saved settings when the app starts
             Settings.Load();
+            ApplySettings(this);
+        }
+
+        // here I make the settings really change the app
+        public static void ApplySettings(Application app) {
+            // the theme for the whole app (UserAppTheme like in lab 6)
+            if (Settings.Theme == 1)
+                app.UserAppTheme = AppTheme.Light;
+            else if (Settings.Theme == 2)
+                app.UserAppTheme = AppTheme.Dark;
+            else
+                app.UserAppTheme = AppTheme.Unspecified;
+
+            // the library uses the sort I picked
+            Library.SortBooks(Settings.DefaultSortName);
         }
 
         protected override Window CreateWindow(IActivationState? activationState)

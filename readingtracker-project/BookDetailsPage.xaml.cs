@@ -130,4 +130,38 @@ public partial class BookDetailsPage : ContentPage
     private async void Back_Clicked(object? sender, EventArgs e) {
         await Shell.Current.GoToAsync("..");
     }
+
+    // I remember if the page was wide last time, so I only change the grid when it really changes
+    private bool? _isWide;
+
+    // on a wide window (like Windows) the cover goes on the left and the text on the right,
+    // on a phone everything is under each other (same idea as the stretch goal in lab 8)
+    protected override void OnSizeAllocated(double width, double height) {
+        base.OnSizeAllocated(width, height);
+
+        bool isWide = width > 700;
+        if (isWide == _isWide)
+            return;
+        _isWide = isWide;
+
+        MainGrid.RowDefinitions.Clear();
+        MainGrid.ColumnDefinitions.Clear();
+
+        if (isWide) {
+            MainGrid.ColumnDefinitions.Add(new ColumnDefinition(new GridLength(1, GridUnitType.Star)));
+            MainGrid.ColumnDefinitions.Add(new ColumnDefinition(new GridLength(1, GridUnitType.Star)));
+            Grid.SetRow(CoverArea, 0);
+            Grid.SetColumn(CoverArea, 0);
+            Grid.SetRow(InfoStack, 0);
+            Grid.SetColumn(InfoStack, 1);
+        }
+        else {
+            MainGrid.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
+            MainGrid.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
+            Grid.SetRow(CoverArea, 0);
+            Grid.SetColumn(CoverArea, 0);
+            Grid.SetRow(InfoStack, 1);
+            Grid.SetColumn(InfoStack, 0);
+        }
+    }
 }

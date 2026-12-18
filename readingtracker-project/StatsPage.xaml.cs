@@ -20,6 +20,23 @@ public partial class StatsPage : ContentPage
         await App.Library.LoadBooks();
         _viewmodel.Refresh(App.Library.GetAllBooks(), App.Settings.YearlyGoal, DateTime.Now);
         ShowMonths();
+        await AnimateChallengeCard();
+    }
+
+    // the challenge card slides up and fades in at the same time (Task.WhenAll from week 4)
+    private async Task AnimateChallengeCard() {
+        ChallengeCard.Opacity = 0;
+        ChallengeCard.TranslationY = 40;
+        await Task.WhenAll(
+            ChallengeCard.FadeToAsync(1, 500),
+            ChallengeCard.TranslateToAsync(0, 0, 500, Easing.SpringOut)
+        );
+
+        // if I reached my goal the card jumps a bit, like a small celebration
+        if (_viewmodel.GoalReached) {
+            await ChallengeCard.ScaleToAsync(1.05, 200);
+            await ChallengeCard.ScaleToAsync(1, 200);
+        }
     }
 
     // I make one row for every month in code, like adding the labels in the week 6 demo

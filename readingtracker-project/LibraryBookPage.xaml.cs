@@ -45,8 +45,12 @@ public partial class LibraryBookPage : ContentPage
     }
 
     // I show the stars while you change the rating
-    private void RatingStepper_ValueChanged(object? sender, ValueChangedEventArgs e) {
+    private async void RatingStepper_ValueChanged(object? sender, ValueChangedEventArgs e) {
         RatingLabel.Text = LibraryBook.GetRatingText((int)e.NewValue);
+
+        // the stars get a bit bigger and back, just to make it look nicer
+        await RatingLabel.ScaleToAsync(1.3, 100);
+        await RatingLabel.ScaleToAsync(1, 100);
     }
 
     // I update the progress bar while you type the pages so you can see it straight away

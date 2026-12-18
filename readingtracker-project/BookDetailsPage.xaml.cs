@@ -88,6 +88,11 @@ public partial class BookDetailsPage : ContentPage
 
         await App.Library.AddBook(book);
         UpdateAddButton();
+
+        // the button jumps a bit so you can see something happened
+        await AddButton.ScaleToAsync(1.15, 150);
+        await AddButton.ScaleToAsync(1, 150);
+
         await DisplayAlertAsync("Added", $"{book.Title} was added to your library.", "OK");
     }
 
@@ -96,25 +101,30 @@ public partial class BookDetailsPage : ContentPage
         if (SearchResult == null)
             return;
 
+        // the cover starts invisible and then fades in (animations from week 4)
+        CoverImage.Opacity = 0;
+
         if (SearchResult.CoverId == null) {
             CoverImage.Source = "no_cover.png";
             _hasCover = true;
-            return;
+        }
+        else {
+            IsDownloading = true;
+            try {
+                byte[] data = await App.Http.GetByteArrayAsync(SearchResult.LargeCoverUrl);
+                CoverImage.Source = ImageSource.FromStream(() => new MemoryStream(data));
+                _hasCover = true;
+            }
+            catch (Exception) {
+                // if the download doesnt work I just show my own picture
+                CoverImage.Source = "no_cover.png";
+            }
+            finally {
+                IsDownloading = false;
+            }
         }
 
-        IsDownloading = true;
-        try {
-            byte[] data = await App.Http.GetByteArrayAsync(SearchResult.LargeCoverUrl);
-            CoverImage.Source = ImageSource.FromStream(() => new MemoryStream(data));
-            _hasCover = true;
-        }
-        catch (Exception) {
-            // if the download doesnt work I just show my own picture
-            CoverImage.Source = "no_cover.png";
-        }
-        finally {
-            IsDownloading = false;
-        }
+        await CoverImage.FadeToAsync(1, 400);
     }
 
     private async void Back_Clicked(object? sender, EventArgs e) {

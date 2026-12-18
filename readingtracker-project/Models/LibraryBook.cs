@@ -34,6 +34,30 @@ namespace readingtracker_project.Models
         // the file name of my own cover picture in the app folder, empty if I didnt pick one
         public string CustomCover { get; set; } = "";
 
+        // every time the page goes up I add an entry here (my extra feature)
+        public List<ReadingEntry> History { get; set; } = new();
+
+        // the last 5 times I read this book, newest first
+        [JsonIgnore]
+        public string HistoryText
+        {
+            get
+            {
+                if (History.Count == 0)
+                    return "Nothing yet, it fills in when you update your page";
+
+                List<string> lines = new List<string>();
+                for (int i = History.Count - 1; i >= 0 && lines.Count < 5; i--) {
+                    ReadingEntry entry = History[i];
+                    if (entry.Pages == 1)
+                        lines.Add($"{entry.Date:dd MMM}: read 1 page");
+                    else
+                        lines.Add($"{entry.Date:dd MMM}: read {entry.Pages} pages");
+                }
+                return string.Join("\n", lines);
+            }
+        }
+
         // my own picture goes first, then the open library cover, and my placeholder if there is none
         [JsonIgnore]
         public string CoverUrl
@@ -153,7 +177,9 @@ namespace readingtracker_project.Models
                 Review = Review,
                 DateAdded = DateAdded,
                 DateFinished = DateFinished,
-                CustomCover = CustomCover
+                CustomCover = CustomCover,
+                // a new list, so adding to the copy doesnt change the old book
+                History = new List<ReadingEntry>(History)
             };
         }
     }

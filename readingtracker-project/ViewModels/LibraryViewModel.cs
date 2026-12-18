@@ -150,6 +150,9 @@ namespace readingtracker_project.ViewModels
                     book.Review = "";
                 if (book.CustomCover == null)
                     book.CustomCover = "";
+                if (book.History == null)
+                    book.History = new List<ReadingEntry>();
+                book.History.RemoveAll(h => h == null);
                 if (Array.IndexOf(LibraryBook.StatusOptions, book.Status) < 0)
                     book.Status = LibraryBook.WantToRead;
             }

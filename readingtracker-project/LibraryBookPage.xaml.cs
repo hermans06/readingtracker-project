@@ -41,6 +41,7 @@ public partial class LibraryBookPage : ContentPage
         RatingStepper.Value = Book.Rating;
         RatingLabel.Text = LibraryBook.GetRatingText(Book.Rating);
         ReviewEditor.Text = Book.Review;
+        HistoryLabel.Text = Book.HistoryText;
     }
 
     // I show the stars while you change the rating
@@ -127,6 +128,11 @@ public partial class LibraryBookPage : ContentPage
         else {
             updatedBook.DateFinished = null;
         }
+
+        // if the page went up I write it down in the reading history (my extra feature)
+        int pagesRead = updatedBook.CurrentPage - Book.CurrentPage;
+        if (pagesRead > 0)
+            updatedBook.History.Add(new ReadingEntry { Date = DateTime.Now, Pages = pagesRead });
 
         await App.Library.ReplaceBook(Book, updatedBook);
         LibraryBook.DeleteCoverFile(oldCover);

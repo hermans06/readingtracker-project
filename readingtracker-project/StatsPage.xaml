@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:readingtracker_project.ViewModels"
+             x:Class="readingtracker_project.StatsPage"
+             x:DataType="viewmodels:StatsViewModel"
+             Title="My Stats">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Settings"
+                     Clicked="Settings_Clicked" />
+    </ContentPage.ToolbarItems>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20"
+                             Spacing="15">
+
+            <!-- the reading challenge for this year -->
+            <Border x:Name="ChallengeCard"
+                    Padding="15"
+                    Stroke="LightGray"
+                    StrokeShape="RoundRectangle 10">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="{Binding ChallengeTitle}"
+                           FontSize="20"
+                           FontAttributes="Bold" />
+                    <Label Text="{Binding GoalText}"
+                           FontSize="18" />
+                    <ProgressBar Progress="{Binding GoalProgress}" />
+                    <Label Text="{Binding GoalMessage}" />
+                    <Label Text="You can change your goal in Settings"
+                           FontSize="12" />
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

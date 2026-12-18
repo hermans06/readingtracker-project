@@ -132,7 +132,8 @@ namespace readingtracker_project.ViewModels
                 using var response = await App.Http.GetAsync(url);
 
                 if (!response.IsSuccessStatusCode) {
-                    ErrorMessage = $"Search failed: {response.StatusCode}";
+                    if (!ShowOldResults(query))
+                        ErrorMessage = $"Search failed: {response.StatusCode}";
                     return;
                 }
 
@@ -159,11 +160,23 @@ namespace readingtracker_project.ViewModels
                 ShowResults(newSearch);
             }
             catch (Exception) {
-                ErrorMessage = "Could not search right now. Check your internet connection and try again.";
+                if (!ShowOldResults(query))
+                    ErrorMessage = "Could not search right now. Check your internet connection and try again.";
             }
             finally {
                 IsBusy = false;
             }
+        }
+
+        // when the download doesnt work I show the old saved results if I have them,
+        // so the app still works without internet (the project brief asks for this)
+        private bool ShowOldResults(string query) {
+            if (_cache.TryGetValue(query, out CachedSearch? saved)) {
+                ShowResults(saved);
+                ErrorMessage = $"No connection, these results were saved on {saved.SavedAt:dd MMM HH:mm}";
+                return true;
+            }
+            return false;
         }
 
         // I make a new list here so the page shows the new books

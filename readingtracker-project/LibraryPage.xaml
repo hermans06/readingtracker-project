@@ -7,6 +7,12 @@
              x:DataType="viewmodels:LibraryViewModel"
              Title="My Library">
 
+    <!-- the settings button in the top bar (like in week 9) -->
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Settings"
+                     Clicked="Settings_Clicked" />
+    </ContentPage.ToolbarItems>
+
     <Grid Padding="20"
           RowDefinitions="Auto,Auto,Auto,Auto,Auto,*"
           RowSpacing="10">

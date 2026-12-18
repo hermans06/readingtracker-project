@@ -33,6 +33,53 @@
                 </VerticalStackLayout>
             </Border>
 
+            <Border Padding="15"
+                    Stroke="LightGray"
+                    StrokeShape="RoundRectangle 10">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Books finished each month"
+                           FontSize="18"
+                           FontAttributes="Bold" />
+                    <!-- I add one row per month in the code behind -->
+                    <VerticalStackLayout x:Name="MonthsLayout"
+                                         Spacing="4" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Padding="15"
+                    Stroke="LightGray"
+                    StrokeShape="RoundRectangle 10">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="My library"
+                           FontSize="18"
+                           FontAttributes="Bold" />
+                    <Label Text="{Binding StatusText}" />
+                    <Label Text="{Binding PagesText}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Padding="15"
+                    Stroke="LightGray"
+                    StrokeShape="RoundRectangle 10">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="My average rating"
+                           FontSize="18"
+                           FontAttributes="Bold" />
+                    <Label Text="{Binding AverageRatingText}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Padding="15"
+                    Stroke="LightGray"
+                    StrokeShape="RoundRectangle 10">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Authors I read the most"
+                           FontSize="18"
+                           FontAttributes="Bold" />
+                    <Label Text="{Binding TopAuthorsText}" />
+                </VerticalStackLayout>
+            </Border>
+
         </VerticalStackLayout>
     </ScrollView>
 

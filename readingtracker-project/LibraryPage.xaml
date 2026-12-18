@@ -110,12 +110,12 @@
                             Stroke="LightGray"
                             StrokeThickness="1"
                             StrokeShape="RoundRectangle 10">
-                        <Grid ColumnDefinitions="70,*"
+                        <Grid ColumnDefinitions="Auto,*"
                               ColumnSpacing="15">
                             <Image Grid.Column="0"
                                    Source="{Binding CoverUrl}"
-                                   HeightRequest="100"
-                                   WidthRequest="70"
+                                   HeightRequest="{DynamicResource CoverHeight}"
+                                   WidthRequest="{DynamicResource CoverWidth}"
                                    Aspect="AspectFit" />
                             <VerticalStackLayout Grid.Column="1"
                                                  VerticalOptions="Center"

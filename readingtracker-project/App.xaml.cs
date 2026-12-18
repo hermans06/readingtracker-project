@@ -39,6 +39,15 @@ namespace readingtracker_project
 
             // the library uses the sort I picked
             Library.SortBooks(Settings.DefaultSortName);
+
+            // the covers in the lists use DynamicResource, so when I change these they update straight away
+            double width = 70;
+            if (Settings.CoverSize == 0)
+                width = 50;
+            else if (Settings.CoverSize == 2)
+                width = 100;
+            app.Resources["CoverWidth"] = width;
+            app.Resources["CoverHeight"] = width * 10 / 7;
         }
 
         protected override Window CreateWindow(IActivationState? activationState)

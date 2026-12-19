@@ -176,6 +176,11 @@ namespace readingtracker_project.ViewModels
             }
         }
 
+        // the stats page needs all the books, not only the ones that match the search
+        public List<LibraryBook> GetAllBooks() {
+            return new List<LibraryBook>(_allBooks);
+        }
+
         // I check this so the same book doesnt get added two times
         public bool HasBook(string key) {
             foreach (LibraryBook book in _allBooks) {

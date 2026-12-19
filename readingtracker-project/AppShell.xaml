@@ -16,6 +16,11 @@
             Title="My Library"
             ContentTemplate="{DataTemplate local:LibraryPage}"
             Route="library" />
+
+        <ShellContent
+            Title="Stats"
+            ContentTemplate="{DataTemplate local:StatsPage}"
+            Route="stats" />
     </TabBar>
 
 </Shell>

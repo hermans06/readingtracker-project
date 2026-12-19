@@ -17,6 +17,32 @@ namespace readingtracker_project.ViewModels
         private string _pagesText = "";
         private string _averageRatingText = "";
         private string _topAuthorsText = "";
+        private string _streakText = "";
+        private string _weekPagesText = "";
+
+        public string StreakText
+        {
+            get => _streakText;
+            set
+            {
+                if (_streakText != value) {
+                    _streakText = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public string WeekPagesText
+        {
+            get => _weekPagesText;
+            set
+            {
+                if (_weekPagesText != value) {
+                    _weekPagesText = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
 
         // the page makes the month bars from this list
         public List<MonthStat> Months { get; private set; } = new();
@@ -141,6 +167,37 @@ namespace readingtracker_project.ViewModels
             CountStatuses(books);
             AverageRatingText = MakeAverageRating(books);
             TopAuthorsText = MakeTopAuthors(books);
+            CountReadingHabit(books, today);
+        }
+
+        // my extra feature: how many days in a row I read and how many pages in the last week
+        private void CountReadingHabit(List<LibraryBook> books, DateTime today) {
+            // a HashSet keeps every day only once (week 6)
+            HashSet<DateTime> days = new HashSet<DateTime>();
+            int weekPages = 0;
+            DateTime weekStart = today.Date.AddDays(-6);
+
+            foreach (LibraryBook book in books) {
+                foreach (ReadingEntry entry in book.History) {
+                    days.Add(entry.Date.Date);
+                    if (entry.Date.Date >= weekStart)
+                        weekPages += entry.Pages;
+                }
+            }
+
+            // the streak still counts if I read yesterday but not yet today
+            DateTime day = today.Date;
+            if (!days.Contains(day))
+                day = day.AddDays(-1);
+
+            int streak = 0;
+            while (days.Contains(day)) {
+                streak++;
+                day = day.AddDays(-1);
+            }
+
+            StreakText = streak == 1 ? "1 day in a row" : $"{streak} days in a row";
+            WeekPagesText = $"{weekPages} pages in the last 7 days";
         }
 
         // here I count how many books I finished in every month of this year

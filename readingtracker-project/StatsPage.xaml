@@ -33,6 +33,23 @@
                 </VerticalStackLayout>
             </Border>
 
+            <!-- my extra feature, it uses the reading history of the books -->
+            <Border Padding="15"
+                    Stroke="LightGray"
+                    StrokeShape="RoundRectangle 10">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="My reading streak"
+                           FontSize="18"
+                           FontAttributes="Bold" />
+                    <Label Text="{Binding StreakText}"
+                           FontSize="22"
+                           FontAttributes="Bold" />
+                    <Label Text="{Binding WeekPagesText}" />
+                    <Label Text="A day counts when you update the page of a book"
+                           FontSize="12" />
+                </VerticalStackLayout>
+            </Border>
+
             <Border Padding="15"
                     Stroke="LightGray"
                     StrokeShape="RoundRectangle 10">
